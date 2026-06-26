@@ -1,0 +1,99 @@
+/* ─── Dark mode overrides ──────────────────────────────────────────────────── */
+
+/* Smooth transitions for everything */
+.dark *, html.dark * {
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+/* ── Backgrounds ─────────────────────────────────────────────────────────── */
+.dark .bg-white            { background-color: #1e2533 !important; }
+.dark .bg-\[\#faf8ff\]    { background-color: #111827 !important; }
+.dark .bg-\[\#f2f3ff\]    { background-color: #1a2231 !important; }
+.dark .bg-\[\#eaedff\]    { background-color: #1e2a3a !important; }
+.dark .bg-\[\#d8e5e2\]    { background-color: #1e3a35 !important; }
+.dark .bg-\[\#e2f7f4\]    { background-color: #0d2e2a !important; }
+.dark .bg-\[\#e2e7ff\]    { background-color: #1e2a3a !important; }
+.dark .bg-\[\#f9fafb\]    { background-color: #111827 !important; }
+
+/* ── Text ────────────────────────────────────────────────────────────────── */
+.dark .text-\[\#131b2e\]  { color: #f1f5f9 !important; }
+.dark .text-\[\#3d4947\]  { color: #cbd5e1 !important; }
+.dark .text-\[\#6d7a77\]  { color: #94a3b8 !important; }
+.dark .text-\[\#121e1c\]  { color: #e2e8f0 !important; }
+.dark .text-\[\#006b5f\]  { color: #34d399 !important; }
+
+/* ── Borders ─────────────────────────────────────────────────────────────── */
+.dark .border-\[\#bcc9c6\]  { border-color: #2d3748 !important; }
+
+/* ── Hover states ────────────────────────────────────────────────────────── */
+.dark .hover\:bg-\[\#faf8ff\]:hover  { background-color: #1e293b !important; }
+.dark .hover\:bg-\[\#f2f3ff\]:hover  { background-color: #1e293b !important; }
+.dark .hover\:bg-\[\#eaedff\]:hover  { background-color: #1e293b !important; }
+.dark .hover\:bg-\[\#f2f3ff\]\/60:hover { background-color: rgba(30,41,59,0.6) !important; }
+.dark .hover\:shadow-md:hover { box-shadow: 0 4px 6px -1px rgba(0,0,0,0.4) !important; }
+
+/* ── Header / topbar (inline style uses background, override with selector) */
+.dark header {
+  background-color: #1e2533 !important;
+  border-bottom-color: #2d3748 !important;
+}
+
+/* ── Footer ─────────────────────────────────────────────────────────────── */
+.dark footer {
+  background-color: #111827 !important;
+  border-top-color: #2d3748 !important;
+}
+
+/* ── Table rows / cards ─────────────────────────────────────────────────── */
+.dark .rounded-2xl.border { border-color: #2d3748 !important; }
+.dark .rounded-2xl.bg-white { background-color: #1e2533 !important; }
+
+/* ── AI bar ─────────────────────────────────────────────────────────────── */
+.dark .backdrop-blur-\[4px\] {
+  background-color: rgba(17, 24, 39, 0.9) !important;
+  border-color: rgba(45, 55, 72, 0.8) !important;
+}
+
+/* ── Inputs ─────────────────────────────────────────────────────────────── */
+.dark input[type="text"],
+.dark input[type="password"],
+.dark textarea {
+  background-color: #1e2533 !important;
+  color: #f1f5f9 !important;
+  border-color: #374151 !important;
+}
+.dark input::placeholder { color: #64748b !important; }
+.dark input:focus { border-color: #00685f !important; }
+
+/* ── Dividers ────────────────────────────────────────────────────────────── */
+.dark .bg-\[\#bcc9c6\] { background-color: #2d3748 !important; }
+
+/* ── Dot grid (dashboard background pattern) ─────────────────────────────── */
+.dark .opacity-30 { opacity: 0.06 !important; }
+
+/* ── Stats / badge pill ──────────────────────────────────────────────────── */
+.dark .bg-\[\#e2e7ff\] { background-color: #1e2a3a !important; }
+
+/* ── Canvas / diagram area ───────────────────────────────────────────────── */
+.dark canvas { background-color: #111827 !important; }
+
+/* ── Diagram canvas containers (inline white bg) ─────────────────────────── */
+.dark main > div,
+.dark main > div > div {
+  scrollbar-color: #374151 #0f172a;
+}
+
+/* SVG fill overrides inside diagram canvases */
+.dark text { fill: #e2e8f0; }
+
+/* ── Scrollbar ───────────────────────────────────────────────────────────── */
+.dark ::-webkit-scrollbar-track { background: #0f172a; }
+.dark ::-webkit-scrollbar-thumb { background: #374151; border-radius: 4px; }
+.dark ::-webkit-scrollbar-thumb:hover { background: #4b5563; }
+
+/* ── Modal overlay ───────────────────────────────────────────────────────── */
+.dark .shadow-2xl.rounded-2xl { background-color: #1e2533 !important; }
+
+/* ── Action menu dropdown ────────────────────────────────────────────────── */
+.dark .shadow-xl.rounded-xl { background-color: #1e2533 !important; border-color: #2d3748 !important; }
+.dark .hover\:bg-\[\#f2f3ff\]:hover { background-color: #1e293b !important; }
