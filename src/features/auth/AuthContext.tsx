@@ -65,15 +65,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const login = async (email: string, password: string) => {
     setError(null);
     try {
-      const response = await fetch(`${API_URL}/login`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ email, password }),
-      });
+      let response: Response;
+      try {
+        response = await fetch(`${API_URL}/login`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password }),
+        });
+      } catch {
+        throw new Error("Cannot reach server. Check your connection or try again later.");
+      }
 
-      const data = await response.json();
+      const text = await response.text();
+      if (!text) throw new Error("Server returned an empty response.");
+      const data = JSON.parse(text);
 
       if (!response.ok) {
         throw new Error(data.message || "Login failed");
@@ -81,11 +86,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
       localStorage.setItem("token", data.token);
       setToken(data.token);
-      setUser({
-        _id: data._id,
-        name: data.name,
-        email: data.email,
-      });
+      setUser({ _id: data._id, name: data.name, email: data.email });
     } catch (err: any) {
       setError(err.message || "An error occurred during login");
       throw err;
@@ -95,15 +96,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const register = async (email: string, password: string) => {
     setError(null);
     try {
-      const response = await fetch(`${API_URL}/register`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ email, password }),
-      });
+      let response: Response;
+      try {
+        response = await fetch(`${API_URL}/register`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password }),
+        });
+      } catch {
+        throw new Error("Cannot reach server. Check your connection or try again later.");
+      }
 
-      const data = await response.json();
+      const text = await response.text();
+      if (!text) throw new Error("Server returned an empty response.");
+      const data = JSON.parse(text);
 
       if (!response.ok) {
         throw new Error(data.message || "Registration failed");
@@ -111,11 +117,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
       localStorage.setItem("token", data.token);
       setToken(data.token);
-      setUser({
-        _id: data._id,
-        name: data.name,
-        email: data.email,
-      });
+      setUser({ _id: data._id, name: data.name, email: data.email });
     } catch (err: any) {
       setError(err.message || "An error occurred during sign up");
       throw err;
@@ -125,12 +127,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const loginWithGoogle = async (accessToken: string) => {
     setError(null);
     try {
-      const response = await fetch(`${API_URL}/google`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ accessToken }),
-      });
-      const data = await response.json();
+      let response: Response;
+      try {
+        response = await fetch(`${API_URL}/google`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ accessToken }),
+        });
+      } catch {
+        throw new Error("Cannot reach server. Check your connection or try again later.");
+      }
+
+      const text = await response.text();
+      if (!text) throw new Error("Server returned an empty response.");
+      const data = JSON.parse(text);
+
       if (!response.ok) throw new Error(data.message || "Google login failed");
       localStorage.setItem("token", data.token);
       setToken(data.token);
